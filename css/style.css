@@ -172,6 +172,65 @@ button[type="submit"]:hover,
   font-size: 18px;
 }
 
+/* Hero button row */
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+/* Posts Page */
+.posts-header {
+  margin-top: 23px;
+  padding: 24px 20px;
+  background: #fff;
+  text-align: center;
+}
+
+.posts-header h1 {
+  margin: 0 0 6px;
+  font-size: 20px;
+  font-weight: 400;
+}
+
+.posts-header p {
+  margin: 0;
+}
+
+.posts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 23px;
+  margin-top: 23px;
+}
+
+/* Individual Post Cards: image on top, text box underneath */
+.post-card {
+  min-width: 0;
+  padding: 17px;
+  background: #fff;
+}
+
+.post-image {
+  width: 100%;
+  height: 220px;
+  background: #ddd;
+  object-fit: cover;
+}
+
+.post-text {
+  margin-top: 12px;
+  padding: 10px 12px;
+  border: 1px solid #ddd;
+  background: #fafafa;
+  font-size: 16px;
+  line-height: 1.4;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
 .reg-log-card {
   width: 366px;
   margin: 0 auto;
@@ -289,7 +348,8 @@ input:focus {
     margin-top: 16px;
   }
 
-  .projects {
+  .projects,
+  .posts {
     grid-template-columns: 1fr;
     gap: 16px;
     margin-top: 16px;
