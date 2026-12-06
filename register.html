@@ -22,6 +22,29 @@
       <label for="confirm">Confirm Password</label>
       <input type="password" id="confirm" name="confirm" minlength="8" autocomplete="new-password" required />
 
+      <!-- School / College Search (UI only; SQL backend to be connected later) -->
+      <fieldset class="school-search">
+        <legend>Find Your School or College</legend>
+
+        <label for="school-search">Search by name</label>
+        <input type="search" id="school-search" placeholder="e.g. Rutgers University" autocomplete="off" />
+
+        <label for="school-type">Type</label>
+        <select id="school-type">
+          <option value="">All</option>
+          <option value="high-school">High School</option>
+          <option value="community-college">Community College</option>
+          <option value="university">College / University</option>
+        </select>
+
+        <label for="school-state">State</label>
+        <input type="text" id="school-state" maxlength="2" placeholder="e.g. NJ" autocomplete="off" />
+
+        <ul class="school-results" id="school-results" aria-live="polite">
+          <li class="school-results-empty">Search results will appear here.</li>
+        </ul>
+      </fieldset>
+
       <button type="submit">Create Account</button>
       <p id="auth-message" role="status" aria-live="polite"></p>
       <p class="reg-log">
