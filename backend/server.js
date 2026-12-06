@@ -58,7 +58,7 @@ app.get('/login.html', (req, res) => {
     res.sendFile(path.join(projectRoot, 'login.html'));
 });
 app.get('/Register.html', (req, res) => {
-    res.sendFile(path.join(projectRoot, 'Register.html'));
+    res.sendFile(path.join(projectRoot, 'register.html'));
 });
 
 app.use((err, req, res, next) => {

@@ -11,10 +11,14 @@
     <header class="navbar">
       <a class="brand" href="homepage.html">PortfolioHub</a>
 
-      <nav class="reg-log-hero">
+      <nav class="reg-log-hero" id="guest-nav" hidden>
         <a href="login.html">Login</a>
         <span>|</span>
         <a href="register.html">Register</a>
+      </nav>
+
+      <nav id="user-nav" hidden>
+        <button type="button" class="logout-button" id="logout-button">Log Out</button>
       </nav>
     </header>
 
@@ -41,5 +45,7 @@
         </article>
       </section>
     </main>
+
+    <script src="js/auth.js"></script>
   </body>
 </html>

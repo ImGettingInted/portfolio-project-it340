@@ -80,3 +80,32 @@ if (loginForm) {
     }
   });
 }
+
+// Homepage: show Log Out when signed in, Login | Register otherwise
+const guestNav = document.querySelector('#guest-nav');
+const userNav = document.querySelector('#user-nav');
+const logoutButton = document.querySelector('#logout-button');
+
+function showNav(loggedIn) {
+  guestNav.hidden = loggedIn;
+  userNav.hidden = !loggedIn;
+}
+
+if (guestNav && userNav && logoutButton) {
+  fetch(`${API_BASE}/me`, { credentials: 'include' })
+    .then((response) => showNav(response.ok))
+    .catch(() => showNav(false));
+
+  logoutButton.addEventListener('click', async () => {
+    logoutButton.disabled = true;
+
+    try {
+      await submitAuth(`${API_BASE}/logout`, {});
+      showNav(false);
+    } catch (error) {
+      alert('Could not log out. Please try again.');
+    } finally {
+      logoutButton.disabled = false;
+    }
+  });
+}
