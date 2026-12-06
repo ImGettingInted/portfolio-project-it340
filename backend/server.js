@@ -83,6 +83,39 @@ async function startServer() {
         )
     `);
 
+    await db.execute(`
+        CREATE TABLE IF NOT EXISTS posts (
+            post_id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+            user_id INT UNSIGNED NOT NULL,
+            content TEXT NOT NULL,
+            created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (post_id),
+            KEY posts_user_id_idx (user_id),
+            CONSTRAINT posts_user_id_fk FOREIGN KEY (user_id)
+                REFERENCES users (user_id) ON DELETE CASCADE
+        )
+    `);
+
+    await db.execute(`
+        CREATE TABLE IF NOT EXISTS comments (
+            comment_id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+            post_id INT UNSIGNED NOT NULL,
+            user_id INT UNSIGNED NOT NULL,
+            content TEXT NOT NULL,
+            created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (comment_id),
+            KEY comments_post_id_idx (post_id),
+            KEY comments_user_id_idx (user_id),
+            CONSTRAINT comments_post_id_fk FOREIGN KEY (post_id)
+                REFERENCES posts (post_id) ON DELETE CASCADE,
+            CONSTRAINT comments_user_id_fk FOREIGN KEY (user_id)
+                REFERENCES users (user_id) ON DELETE CASCADE
+        )
+    `);
+
+    const postRoutes = require('./routes/posts');
+    app.use('/api/posts', postRoutes);
+
     app.listen(PORT, () => {
         console.log(`Portfolio Hub backend running on port ${PORT}`);
     });
