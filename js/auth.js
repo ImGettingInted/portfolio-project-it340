@@ -86,9 +86,16 @@ const guestNav = document.querySelector('#guest-nav');
 const userNav = document.querySelector('#user-nav');
 const logoutButton = document.querySelector('#logout-button');
 
+const startButton = document.querySelector('#get-started');
+
 function showNav(loggedIn) {
   guestNav.hidden = loggedIn;
   userNav.hidden = !loggedIn;
+
+  // Get Started: create-post page if signed in, login page otherwise
+  if (startButton) {
+    startButton.href = loggedIn ? 'create-post.html' : 'login.html';
+  }
 }
 
 if (guestNav && userNav && logoutButton) {
