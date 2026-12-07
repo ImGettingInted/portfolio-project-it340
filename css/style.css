@@ -294,7 +294,7 @@ input:focus {
 }
 
 .school-search legend {
-  padding: 0 6px;
+  margin: 0 auto;
   font-size: 18px;
 }
 

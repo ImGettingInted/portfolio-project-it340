@@ -57,36 +57,41 @@
 
       <!-- School / College Search (UI only; SQL backend to be connected later) -->
       <fieldset class="school-search">
-        <legend>Find Your School or College</legend>
-
-        <label for="school-search">Search by name</label>
-        <input
-          type="search"
-          id="school-search"
-          placeholder="e.g. Rutgers University"
-          autocomplete="off"
-        />
+        <legend>Find Your School</legend>
 
         <label for="school-type">Type</label>
         <select id="school-type">
-          <option value="">Select One</option>
+          <option value="">None</option>
           <option value="high-school">High School</option>
           <option value="community-college">Community College</option>
           <option value="university">College / University</option>
         </select>
 
-        <label for="school-state">State</label>
-        <input
-          type="text"
-          id="school-state"
-          maxlength="2"
-          placeholder="e.g. NJ"
-          autocomplete="off"
-        />
+        <!-- Hidden while Type is "None" -->
+        <div id="school-details" hidden>
+          <label for="school-state">State</label>
+          <input
+            type="text"
+            id="school-state"
+            maxlength="2"
+            placeholder="e.g. NJ"
+            autocomplete="off"
+          />
 
-        <ul class="school-results" id="school-results" aria-live="polite">
-          <li class="school-results-empty">Search results will appear here.</li>
-        </ul>
+          <label for="school-search">Search by name</label>
+          <input
+            type="search"
+            id="school-search"
+            placeholder="e.g. Rutgers University"
+            autocomplete="off"
+          />
+
+          <ul class="school-results" id="school-results" aria-live="polite">
+            <li class="school-results-empty">
+              Search results will appear here.
+            </li>
+          </ul>
+        </div>
       </fieldset>
 
       <button type="submit">Create Account</button>
