@@ -80,3 +80,62 @@ if (loginForm) {
     }
   });
 }
+
+const authNav = document.querySelector('#auth-nav');
+if (authNav) {
+  const authMessage = authNav.querySelector('#auth-message');
+
+  async function checkLoginStatus() {
+    try {
+      const response = await fetch(`${API_BASE}/me`, {
+        credentials: 'include'
+      });
+
+      if (response.status === 401) return;
+
+      const result = await response.json().catch(() => ({
+        message: 'The server returned an invalid response.'
+      }));
+      if (!response.ok) {
+        throw new Error(result.message || 'Unable to check login status.');
+      }
+
+      const greeting = document.createElement('span');
+      greeting.textContent = `Welcome, ${result.user.full_name}`;
+
+      const logoutButton = document.createElement('button');
+      logoutButton.type = 'button';
+      logoutButton.className = 'nav-button';
+      logoutButton.textContent = 'Log out';
+      logoutButton.addEventListener('click', async () => {
+        logoutButton.disabled = true;
+        setMessage('Logging out...');
+
+        try {
+          const logoutResponse = await fetch(`${API_BASE}/logout`, {
+            method: 'POST',
+            credentials: 'include'
+          });
+          const logoutResult = await logoutResponse.json().catch(() => ({
+            message: 'The server returned an invalid response.'
+          }));
+
+          if (!logoutResponse.ok) {
+            throw new Error(logoutResult.message || 'Could not log out.');
+          }
+
+          window.location.replace('homepage.html');
+        } catch (error) {
+          setMessage(error.message, true);
+          logoutButton.disabled = false;
+        }
+      });
+
+      authNav.replaceChildren(greeting, logoutButton, authMessage);
+    } catch (error) {
+      setMessage(`Unable to check login status: ${error.message}`, true);
+    }
+  }
+
+  checkLoginStatus();
+}

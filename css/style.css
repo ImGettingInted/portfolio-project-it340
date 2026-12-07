@@ -69,6 +69,25 @@ label {
   gap: 6px;
 }
 
+.nav-button {
+  border: 1px solid #fff;
+  padding: 7px 10px;
+  background: transparent;
+  color: #fff;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.nav-button:hover,
+.nav-button:disabled {
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.navbar #auth-message {
+  color: #fff;
+  font-size: 14px;
+}
+
 /* Hero Section */
 .hero {
   min-height: 201px;
