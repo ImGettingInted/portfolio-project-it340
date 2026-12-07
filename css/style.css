@@ -69,23 +69,21 @@ label {
   gap: 6px;
 }
 
-.nav-button {
+.navbar nav[hidden] {
+  display: none;
+}
+
+.logout-button {
+  padding: 8px 14px;
   border: 1px solid #fff;
-  padding: 7px 10px;
   background: transparent;
   color: #fff;
   font-size: 16px;
   cursor: pointer;
 }
 
-.nav-button:hover,
-.nav-button:disabled {
-  background: rgba(255, 255, 255, 0.18);
-}
-
-.navbar #auth-message {
-  color: #fff;
-  font-size: 14px;
+.logout-button:hover {
+  background: #1f5fd6;
 }
 
 /* Hero Section */
