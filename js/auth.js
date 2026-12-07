@@ -81,51 +81,61 @@ if (loginForm) {
   });
 }
 
-// Homepage: show Log Out when signed in, Login | Register otherwise
-const guestNav = document.querySelector("#guest-nav");
-const userNav = document.querySelector("#user-nav");
-const logoutButton = document.querySelector("#logout-button");
+const authNav = document.querySelector("#auth-nav");
+if (authNav) {
+  const authMessage = authNav.querySelector("#auth-message");
 
-const startButton = document.querySelector("#get-started");
-
-function showNav(loggedIn) {
-  guestNav.hidden = loggedIn;
-  userNav.hidden = !loggedIn;
-
-  // Get Started: create-post page if signed in, login page otherwise
-  if (startButton) {
-    startButton.href = loggedIn ? "create-post.html" : "login.html";
-  }
-}
-
-if (guestNav && userNav && logoutButton) {
-  fetch(`${API_BASE}/me`, { credentials: "include" })
-    .then((response) => showNav(response.ok))
-    .catch(() => showNav(false));
-
-  logoutButton.addEventListener("click", async () => {
-    logoutButton.disabled = true;
-
+  async function checkLoginStatus() {
     try {
-      await submitAuth(`${API_BASE}/logout`, {});
-      showNav(false);
+      const response = await fetch(`${API_BASE}/me`, {
+        credentials: "include",
+      });
+
+      if (response.status === 401) return;
+
+      const result = await response.json().catch(() => ({
+        message: "The server returned an invalid response.",
+      }));
+      if (!response.ok) {
+        throw new Error(result.message || "Unable to check login status.");
+      }
+
+      const greeting = document.createElement("span");
+      greeting.textContent = `Welcome, ${result.user.full_name}`;
+
+      const logoutButton = document.createElement("button");
+      logoutButton.type = "button";
+      logoutButton.className = "nav-button";
+      logoutButton.textContent = "Log out";
+      logoutButton.addEventListener("click", async () => {
+        logoutButton.disabled = true;
+        setMessage("Logging out...");
+
+        try {
+          const logoutResponse = await fetch(`${API_BASE}/logout`, {
+            method: "POST",
+            credentials: "include",
+          });
+          const logoutResult = await logoutResponse.json().catch(() => ({
+            message: "The server returned an invalid response.",
+          }));
+
+          if (!logoutResponse.ok) {
+            throw new Error(logoutResult.message || "Could not log out.");
+          }
+
+          window.location.replace("homepage.html");
+        } catch (error) {
+          setMessage(error.message, true);
+          logoutButton.disabled = false;
+        }
+      });
+
+      authNav.replaceChildren(greeting, logoutButton, authMessage);
     } catch (error) {
-      alert("Could not log out. Please try again.");
-    } finally {
-      logoutButton.disabled = false;
+      setMessage(`Unable to check login status: ${error.message}`, true);
     }
-  });
-}
+  }
 
-// Register page: only show school search fields once a Type is chosen
-const schoolType = document.querySelector("#school-type");
-const schoolDetails = document.querySelector("#school-details");
-
-if (schoolType && schoolDetails) {
-  const updateSchoolDetails = () => {
-    schoolDetails.hidden = schoolType.value === "";
-  };
-
-  schoolType.addEventListener("change", updateSchoolDetails);
-  updateSchoolDetails(); // also handles the browser restoring a selected value on reload
+  checkLoginStatus();
 }
