@@ -5,19 +5,31 @@ const db = require('../database');
 
 const router = express.Router();
 
+function parseSchoolId(value) {
+    const schoolId = typeof value === 'number' ? String(value) : value;
+    if (typeof schoolId !== 'string' || !/^[1-9]\d*$/.test(schoolId)) {
+        return null;
+    }
+
+    const parsedId = Number(schoolId);
+    return Number.isSafeInteger(parsedId) ? parsedId : null;
+}
+
 // USER REGISTRATION
 router.post('/register', async (req, res) => {
     try {
-        const { full_name, email, password } = req.body;
+        const { full_name, email, password, school_id } = req.body || {};
+        const schoolId = parseSchoolId(school_id);
 
         // Check that all fields are strings
         if (
             typeof full_name !== 'string' ||
             typeof email !== 'string' ||
-            typeof password !== 'string'
+            typeof password !== 'string' ||
+            schoolId === null
         ) {
             return res.status(400).json({
-                message: 'Please provide valid registration information.'
+                message: 'Please provide valid registration information and choose a school from the directory.'
             });
         }
 
@@ -62,6 +74,16 @@ router.post('/register', async (req, res) => {
             });
         }
 
+        const [schools] = await db.execute(
+            'SELECT school_id FROM schools WHERE school_id = ?',
+            [schoolId]
+        );
+        if (schools.length === 0) {
+            return res.status(400).json({
+                message: 'Please choose a school from the school search results.'
+            });
+        }
+
         // Check for existing account
         const [existingUsers] = await db.execute(
             'SELECT user_id FROM users WHERE email = ?',
@@ -79,8 +101,8 @@ router.post('/register', async (req, res) => {
 
         // Insert new account
         await db.execute(
-            'INSERT INTO users (full_name, email, password_hash) VALUES (?, ?, ?)',
-            [name, normalizedEmail, hashedPassword]
+            'INSERT INTO users (full_name, email, password_hash, school_id) VALUES (?, ?, ?, ?)',
+            [name, normalizedEmail, hashedPassword, schoolId]
         );
 
         return res.status(201).json({
@@ -132,7 +154,7 @@ router.post('/login', async (req, res) => {
 
         // Find account using a parameterized query
         const [users] = await db.execute(
-            'SELECT user_id, full_name, email, password_hash FROM users WHERE email = ?',
+            'SELECT user_id, full_name, email, password_hash, school_id FROM users WHERE email = ?',
             [normalizedEmail]
         );
 
@@ -168,7 +190,8 @@ router.post('/login', async (req, res) => {
             req.session.user = {
                 user_id: user.user_id,
                 full_name: user.full_name,
-                email: user.email
+                email: user.email,
+                school_id: user.school_id
             };
 
             req.session.save((saveError) => {
