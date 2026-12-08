@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Posts - PortfolioHub</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="homepage">
+    <!-- Navigation Bar -->
+    <header class="navbar">
+      <a class="brand" href="homepage.html">PortfolioHub</a>
+
+      <nav class="reg-log-hero" id="guest-nav" hidden>
+        <a href="login.html">Login</a>
+        <span>|</span>
+        <a href="register.html">Register</a>
+      </nav>
+
+      <nav id="user-nav" hidden>
+        <button type="button" class="logout-button" id="logout-button">Log Out</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="posts-header">
+        <h1>Posts</h1>
+        <p>See what other students are sharing.</p>
+      </section>
+
+      <!-- Posts Feed (placeholder cards; will be filled from the database later) -->
+      <section class="posts" id="posts-feed">
+        <article class="post-card">
+          <div class="post-image"></div>
+          <div class="post-text">Post text goes here.</div>
+        </article>
+
+        <article class="post-card">
+          <div class="post-image"></div>
+          <div class="post-text">Post text goes here.</div>
+        </article>
+
+        <article class="post-card">
+          <div class="post-image"></div>
+          <div class="post-text">Post text goes here.</div>
+        </article>
+
+        <article class="post-card">
+          <div class="post-image"></div>
+          <div class="post-text">Post text goes here.</div>
+        </article>
+      </section>
+    </main>
+
+    <script src="js/auth.js"></script>
+  </body>
+</html>

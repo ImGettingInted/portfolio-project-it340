@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Post - PortfolioHub</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="homepage">
+    <!-- Navigation Bar -->
+    <header class="navbar">
+      <a class="brand" href="homepage.html">PortfolioHub</a>
+
+      <nav class="reg-log-hero" id="guest-nav" hidden>
+        <a href="login.html">Login</a>
+        <span>|</span>
+        <a href="register.html">Register</a>
+      </nav>
+
+      <nav id="user-nav" hidden>
+        <button type="button" class="logout-button" id="logout-button">Log Out</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="posts-header">
+        <h1>Create a Post</h1>
+        <p>Share an image and a few words with other students.</p>
+      </section>
+
+      <form class="create-post-card" id="create-post-form" novalidate>
+        <label for="post-image">Image</label>
+        <input type="file" id="post-image" name="image" accept="image/png,image/jpeg,image/gif,image/webp" />
+
+        <div class="create-post-preview" id="image-preview">
+          <span>Image preview will appear here.</span>
+        </div>
+
+        <label for="post-title">Title</label>
+        <input type="text" id="post-title" name="title" maxlength="100" placeholder="Give your post a title" autocomplete="off" />
+
+        <label for="post-text">Description</label>
+        <textarea id="post-text" name="content" maxlength="5000" rows="6" placeholder="Write something about your project..."></textarea>
+        <div class="char-count" id="char-count">0 / 5000</div>
+
+        <button type="submit" id="post-submit">Post</button>
+        <p id="post-message" role="status" aria-live="polite"></p>
+      </form>
+    </main>
+
+    <script src="js/auth.js"></script>
+    <script src="js/create-post.js"></script>
+  </body>
+</html>

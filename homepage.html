@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>PortfolioHub</title>
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body class="homepage">
+    <!-- Navigation Bar -->
+    <header class="navbar">
+      <a class="brand" href="homepage.html">PortfolioHub</a>
+
+      <nav class="reg-log-hero" id="guest-nav" hidden>
+        <a href="login.html">Login</a>
+        <span>|</span>
+        <a href="Register.html">Register</a>
+      </nav>
+
+      <nav id="user-nav" hidden>
+        <button type="button" class="logout-button" id="logout-button">
+          Log Out
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section class="hero">
+        <h1>Build Your Portfolio</h1>
+        <p>Showcase your projects to the world.</p>
+        <div class="hero-actions">
+          <a class="home-start" id="get-started" href="login.html"
+            >Make a Post</a
+          >
+          <a class="home-start" href="posts.html">View Posts</a>
+        </div>
+      </section>
+
+      <!-- Projects Section -->
+      <section class="projects">
+        <article class="project-card">
+          <div class="project-image"></div>
+          <h2>Project One</h2>
+          <p>Project description.</p>
+        </article>
+
+        <article class="project-card">
+          <div class="project-image"></div>
+          <h2>Project Two</h2>
+          <p>Project description.</p>
+        </article>
+      </section>
+    </main>
+    <script src="js/auth.js"></script>
+  </body>
+</html>
