@@ -19,7 +19,7 @@
       <input
         type="text"
         id="full-name"
-        name="full_name"
+        name="username"
         maxlength="100"
         autocomplete="name"
         required
@@ -69,14 +69,12 @@
 
         <!-- Hidden while Type is "None" -->
         <div id="school-details" hidden>
-          <label for="school-state">State</label>
-          <input
-            type="text"
-            id="school-state"
-            maxlength="2"
-            placeholder="e.g. NJ"
-            autocomplete="off"
-          />
+          <label for="school">School</label>
+
+          <select id="school" name="school" required>
+          <option value="">Select School</option>
+          </select>
+          </div>
 
           <label for="school-search">Search by name</label>
           <input
@@ -102,5 +100,27 @@
     </form>
 
     <script src="js/auth.js"></script>
+
+    <script>
+    fetch("http://universities.hipolabs.com/search?country=United+States")
+    .then(response => response.json())
+    .then(data => {
+
+    const schoolDropdown =
+        document.getElementById("school");
+
+    data.forEach(school => {
+
+        let option =
+            document.createElement("option");
+
+        option.value = school.name;
+        option.textContent = school.name;
+
+        schoolDropdown.appendChild(option);
+    });
+    });
+
+</script>
   </body>
 </html>
